@@ -1,0 +1,75 @@
+1.Write promise code using async/await.
+
+Ans: function getData() {
+  return new Promise((resolve, reject) => {
+    let success = true;
+
+    setTimeout(() => {
+      if (success) {
+        resolve("Data fetched successfully");
+      } else {
+        reject("Error while fetching data");
+      }
+    }, 2000);
+  });
+}
+
+async function fetchData() {
+  try {
+    let result = await getData();
+    console.log(result);
+  } catch (error) {
+    console.log(error);
+  }
+}
+
+fetchData();
+
+Output:Data fetched successfully
+
+2.Save and Remove a value in localStorage.
+
+Ans:  <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <button onclick="setUserName()">Submit</button>
+    <button onclick="removeUserName()">Remove</button>
+
+    <script>
+        function setUserName() {
+            localStorage.setItem("username", "Vajitha");
+        }
+
+        function removeUserName() {
+            localStorage.removeItem("username");
+        }
+    </script>
+</body>
+</html>
+
+3.Save and Remove a value in sessionStorage.
+
+Ans: <!DOCTYPE html>
+<html>
+<body>
+
+<button onclick="saveData()">Save</button>
+<button onclick="removeData()">Remove</button>
+
+<script>
+function saveData() {
+  sessionStorage.setItem("username", "Priya");
+}
+
+function removeData() {
+  sessionStorage.removeItem("username");
+}
+</script>
+
+</body>
+</html>
